@@ -1,0 +1,2060 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Tài Xỉu Neon</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    min-height:100vh;
+    overflow:hidden;
+    font-family:Arial,sans-serif;
+    color:#fff;
+    background:
+        radial-gradient(circle at 50% 35%,#292b72 0%,#101332 38%,#050611 80%);
+}
+
+/* ===== BACKGROUND ===== */
+
+.bg{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+}
+
+.orb{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(2px);
+    opacity:.25;
+    animation:float 8s ease-in-out infinite;
+}
+
+.orb.one{
+    width:260px;
+    height:260px;
+    background:#685dff;
+    top:-100px;
+    left:-80px;
+}
+
+.orb.two{
+    width:220px;
+    height:220px;
+    background:#00aaff;
+    right:-80px;
+    bottom:-70px;
+    animation-delay:2s;
+}
+
+.orb.three{
+    width:140px;
+    height:140px;
+    background:#ff3d76;
+    left:45%;
+    bottom:-80px;
+    animation-delay:4s;
+}
+
+@keyframes float{
+    50%{
+        transform:translateY(-25px) translateX(15px);
+    }
+}
+
+/* ===== LOGIN ===== */
+
+.auth{
+    position:fixed;
+    inset:0;
+    z-index:999;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#03040ddd;
+    backdrop-filter:blur(18px);
+}
+
+.auth-card{
+    width:370px;
+    padding:30px;
+    border-radius:28px;
+    background:linear-gradient(145deg,#181b40ee,#080a1cee);
+    border:1px solid #8b84ff44;
+    box-shadow:
+        0 30px 100px #000,
+        0 0 50px #665dff18;
+    text-align:center;
+}
+
+.logo-big{
+    font-size:55px;
+    filter:drop-shadow(0 0 20px #7770ff);
+}
+
+.auth-card h1{
+    margin-top:5px;
+    letter-spacing:4px;
+}
+
+.auth-card h1 span,
+.logo span,
+.title span{
+    color:#817aff;
+    text-shadow:0 0 18px #817aff99;
+}
+
+.sub{
+    margin:7px 0 22px;
+    color:#737b9f;
+    font-size:9px;
+    letter-spacing:4px;
+}
+
+.auth-card input,
+.modal-box input{
+    width:100%;
+    padding:13px;
+    margin:5px 0;
+    border:1px solid #7770ff35;
+    border-radius:12px;
+    outline:none;
+    background:#050715;
+    color:white;
+}
+
+.auth-btn{
+    width:100%;
+    padding:13px;
+    margin-top:9px;
+    border:0;
+    border-radius:12px;
+    background:linear-gradient(135deg,#817aff,#5048d5);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 8px 25px #645dff33;
+    transition:.2s;
+}
+
+.auth-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 12px 30px #645dff55;
+}
+
+.switch{
+    margin-top:14px;
+    color:#7e86a8;
+    font-size:11px;
+    cursor:pointer;
+}
+
+.error{
+    min-height:18px;
+    margin-top:4px;
+    color:#ff5d78;
+    font-size:11px;
+}
+
+/* ===== HEADER ===== */
+
+.header{
+    position:fixed;
+    z-index:100;
+    top:14px;
+    left:16px;
+    right:16px;
+    height:62px;
+    padding:0 15px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border:1px solid #7770ff35;
+    border-radius:19px;
+    background:#070918d9;
+    backdrop-filter:blur(20px);
+    box-shadow:0 10px 35px #0005;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    font-weight:bold;
+}
+
+.logo-icon{
+    width:40px;
+    height:40px;
+    display:grid;
+    place-items:center;
+    border-radius:12px;
+    background:linear-gradient(135deg,#817aff,#443cc4);
+    box-shadow:0 0 20px #756cff44;
+}
+
+.header-right{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.balance{
+    padding:7px 13px;
+    border-radius:11px;
+    background:#0b2117;
+    border:1px solid #43e88930;
+}
+
+.balance-small{
+    display:block;
+    color:#65738b;
+    font-size:8px;
+}
+
+.balance-value{
+    color:#62ef98;
+    font-size:11px;
+    font-weight:bold;
+}
+
+.icon-btn{
+    width:40px;
+    height:40px;
+    border:1px solid #7770ff35;
+    border-radius:11px;
+    background:#ffffff08;
+    color:white;
+    cursor:pointer;
+}
+
+/* ===== MAIN ===== */
+
+.main{
+    position:absolute;
+    inset:92px 20px 18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.game-card{
+    width:min(950px,96vw);
+    padding:27px;
+    border-radius:32px;
+    background:linear-gradient(145deg,#202451df,#080a1bee);
+    border:1px solid #7770ff35;
+    box-shadow:
+        0 35px 100px #000b,
+        inset 0 1px #ffffff0b;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:18px;
+}
+
+.title small{
+    color:#777fa7;
+    font-size:9px;
+    letter-spacing:5px;
+}
+
+.title h1{
+    margin:5px;
+    font-size:38px;
+    letter-spacing:3px;
+}
+
+.status{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:6px 12px;
+    border:1px solid #43e88925;
+    border-radius:999px;
+    color:#61ed97;
+    background:#43e88909;
+    font-size:9px;
+}
+
+.status i{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#43e889;
+    box-shadow:0 0 12px #43e889;
+}
+
+/* ===== TABLE ===== */
+
+.table{
+    position:relative;
+    height:330px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 25px;
+    overflow:hidden;
+    border:1px solid #7c84ff25;
+    border-radius:28px;
+    background:
+        radial-gradient(circle at center,#292d70,#121630 55%,#080a1b);
+    box-shadow:inset 0 0 70px #0008;
+}
+
+/* ===== DECORATION RING ===== */
+
+/*
+   QUAN TRỌNG:
+   .orbit chỉ xoay.
+   .orbit-item chỉ nằm ở vị trí.
+   Không dùng transform cho cả hai cùng lúc.
+*/
+
+.orbit{
+    position:absolute;
+    width:265px;
+    height:265px;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    border:1px solid #817aff20;
+    border-radius:50%;
+    pointer-events:none;
+    animation:orbitRotate 12s linear infinite;
+}
+
+.orbit::before,
+.orbit::after{
+    content:"";
+    position:absolute;
+    border-radius:50%;
+}
+
+.orbit::before{
+    inset:12px;
+    border:1px dashed #4bbaff20;
+}
+
+.orbit::after{
+    inset:40px;
+    border:1px solid #ff4e7d15;
+}
+
+@keyframes orbitRotate{
+    from{
+        transform:translate(-50%,-50%) rotate(0deg);
+    }
+    to{
+        transform:translate(-50%,-50%) rotate(360deg);
+    }
+}
+
+/*
+   Các cục nhỏ được đặt bằng top/left.
+   Chúng KHÔNG có animation riêng.
+*/
+
+.orbit-item{
+    position:absolute;
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:#817aff;
+    box-shadow:
+        0 0 8px #817aff,
+        0 0 20px #817aff;
+}
+
+.orbit-item:nth-child(1){
+    top:-4px;
+    left:128px;
+}
+
+.orbit-item:nth-child(2){
+    top:64px;
+    right:8px;
+    background:#42b8ff;
+    box-shadow:0 0 8px #42b8ff,0 0 20px #42b8ff;
+}
+
+.orbit-item:nth-child(3){
+    bottom:5px;
+    right:48px;
+    background:#ff4e7d;
+    box-shadow:0 0 8px #ff4e7d,0 0 20px #ff4e7d;
+}
+
+.orbit-item:nth-child(4){
+    bottom:38px;
+    left:5px;
+}
+
+.orbit-item:nth-child(5){
+    top:48px;
+    left:18px;
+    background:#ffe267;
+    box-shadow:0 0 8px #ffe267,0 0 20px #ffe267;
+}
+
+/* ===== SIDE ===== */
+
+.side{
+    position:relative;
+    z-index:30;
+    width:190px;
+    height:190px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    border-radius:50%;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.side:hover{
+    transform:scale(1.04);
+}
+
+.tai{
+    background:
+        radial-gradient(circle at 32% 20%,#ffb8c4,#ff3f65 45%,#6e1028);
+    border:5px solid #ff5877;
+    box-shadow:0 0 40px #ff315544;
+}
+
+.xiu{
+    background:
+        radial-gradient(circle at 32% 20%,#b9ebff,#168fe7 45%,#073565);
+    border:5px solid #42b8ff;
+    box-shadow:0 0 40px #168cff44;
+}
+
+.side.active{
+    animation:winnerGlow .45s infinite alternate;
+}
+
+@keyframes winnerGlow{
+    from{
+        filter:brightness(1);
+        transform:scale(1);
+    }
+    to{
+        filter:brightness(1.6);
+        transform:scale(1.08);
+    }
+}
+
+.side-name{
+    font-size:30px;
+    font-weight:1000;
+}
+
+.side-info{
+    margin-top:5px;
+    color:#ffffffaa;
+    font-size:9px;
+}
+
+.side-money{
+    margin-top:5px;
+    color:#ffe267;
+    font-size:10px;
+    font-weight:bold;
+}
+
+.bet-btn{
+    margin-top:7px;
+    padding:6px 18px;
+    border:1px solid #ffffff77;
+    border-radius:999px;
+    background:#0005;
+    color:white;
+    font-size:9px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.bet-btn:hover{
+    background:#ffffff18;
+}
+
+.bet-btn:disabled{
+    opacity:.3;
+    cursor:not-allowed;
+}
+
+/* ===== CENTER ===== */
+
+.center{
+    position:absolute;
+    width:220px;
+    height:220px;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    z-index:20;
+}
+
+.center-glow{
+    position:absolute;
+    inset:15px;
+    border-radius:50%;
+    background:#756cff15;
+    filter:blur(25px);
+}
+
+/* ===== PLATE ===== */
+
+.plate{
+    position:absolute;
+    width:154px;
+    height:154px;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:
+        radial-gradient(circle at 32% 22%,#fff,#dfe3f3 38%,#777d9d 76%,#252942);
+    border:5px solid #686e91;
+    box-shadow:
+        0 20px 35px #000b,
+        inset 0 5px 12px #fff;
+    z-index:3;
+}
+
+/* ===== LID ===== */
+
+.lid{
+    position:absolute;
+    width:126px;
+    height:126px;
+    left:50%;
+    top:50%;
+    transform:
+        translate(-50%,-50%)
+        translateY(-180px);
+    opacity:0;
+    pointer-events:none;
+    z-index:10;
+    border-radius:50%;
+    background:
+        radial-gradient(circle at 35% 20%,#8d89e9,#49458c 50%,#17182f);
+    border:4px solid #7772bd;
+    box-shadow:0 18px 30px #000b;
+    transition:
+        transform .55s ease,
+        opacity .3s ease;
+}
+
+.plate.covered .lid{
+    opacity:1;
+    transform:translate(-50%,-50%) translateY(0);
+}
+
+.plate.open .lid{
+    opacity:0;
+    transform:translate(-50%,-50%) translateY(-180px);
+}
+
+.handle{
+    position:absolute;
+    top:-18px;
+    left:50%;
+    transform:translateX(-50%);
+    width:29px;
+    height:29px;
+    border-radius:50%;
+    background:#5d59a4;
+    border:3px solid #8580c6;
+}
+
+/* ===== DICE ===== */
+
+.dice-area{
+    position:relative;
+    width:85px;
+    height:72px;
+}
+
+.dice{
+    position:absolute;
+    width:37px;
+    height:37px;
+    border-radius:8px;
+    border:2px solid #7d81a7;
+    background:linear-gradient(145deg,#fff,#dfe2f4);
+    box-shadow:3px 5px 9px #0008;
+}
+
+.dice:nth-child(1){
+    left:24px;
+    top:0;
+}
+
+.dice:nth-child(2){
+    left:0;
+    bottom:0;
+}
+
+.dice:nth-child(3){
+    right:0;
+    bottom:0;
+}
+
+.dot{
+    position:absolute;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:#252744;
+}
+
+.tl{top:5px;left:5px}
+.tc{top:5px;left:50%;transform:translateX(-50%)}
+.tr{top:5px;right:5px}
+.ml{top:50%;left:5px;transform:translateY(-50%)}
+.mc{top:50%;left:50%;transform:translate(-50%,-50%)}
+.mr{top:50%;right:5px;transform:translateY(-50%)}
+.bl{bottom:5px;left:5px}
+.bc{bottom:5px;left:50%;transform:translateX(-50%)}
+.br{bottom:5px;right:5px}
+
+/* ===== SHAKE ===== */
+
+.plate.shaking{
+    animation:plateShake .08s infinite;
+}
+
+@keyframes plateShake{
+    0%{
+        transform:translate(-50%,-50%) rotate(-3deg);
+    }
+    50%{
+        transform:translate(-50%,-50%) rotate(3deg);
+    }
+    100%{
+        transform:translate(-50%,-50%) rotate(-3deg);
+    }
+}
+
+/* ===== TIMER ===== */
+
+.timer{
+    margin-top:15px;
+    text-align:center;
+    color:#ffe267;
+    font-size:12px;
+    font-weight:900;
+}
+
+.timer.danger{
+    color:#ff4965;
+    animation:pulse .5s infinite alternate;
+}
+
+@keyframes pulse{
+    to{
+        transform:scale(1.08);
+    }
+}
+
+/* ===== HISTORY ===== */
+
+.history{
+    margin-top:15px;
+    padding:12px;
+    border:1px solid #7770ff22;
+    border-radius:17px;
+    background:#080b1d99;
+}
+
+.history-title{
+    margin-bottom:8px;
+    text-align:center;
+    color:#ffe267;
+    font-size:10px;
+    letter-spacing:2px;
+}
+
+.history-list{
+    display:flex;
+    justify-content:center;
+    gap:7px;
+}
+
+.history-item{
+    min-width:60px;
+    padding:6px 3px;
+    border-radius:9px;
+    background:#ffffff05;
+    text-align:center;
+    font-size:8px;
+    font-weight:bold;
+}
+
+/* ===== SETTINGS ===== */
+
+.settings{
+    position:fixed;
+    z-index:300;
+    top:72px;
+    right:16px;
+    width:275px;
+    display:none;
+    padding:17px;
+    border:1px solid #7770ff44;
+    border-radius:18px;
+    background:#0d1026ee;
+    backdrop-filter:blur(20px);
+    box-shadow:0 25px 70px #000b;
+}
+
+.settings.show{
+    display:block;
+}
+
+.settings h3{
+    margin-bottom:10px;
+    text-align:center;
+    color:#ffe267;
+}
+
+.setting{
+    display:flex;
+    justify-content:space-between;
+    padding:10px 0;
+    border-bottom:1px solid #ffffff09;
+    font-size:12px;
+}
+
+.deposit,
+.logout{
+    width:100%;
+    padding:10px;
+    margin-top:9px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.deposit{
+    border:1px solid #43e88955;
+    background:#43e88912;
+    color:#5df198;
+}
+
+.logout{
+    border:1px solid #ff496555;
+    background:#ff496512;
+    color:#ff667c;
+}
+
+/* ===== MODAL ===== */
+
+.modal{
+    position:fixed;
+    inset:0;
+    z-index:800;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    background:#000b;
+}
+
+.modal-box{
+    width:300px;
+    padding:23px;
+    border:1px solid #7770ff55;
+    border-radius:20px;
+    background:linear-gradient(145deg,#25245b,#0d0f25);
+    box-shadow:0 30px 90px #000;
+    text-align:center;
+}
+
+.modal-box h2{
+    margin-bottom:15px;
+    color:#ffe267;
+}
+
+.modal-error{
+    min-height:19px;
+    margin-top:5px;
+    color:#ff5872;
+    font-size:11px;
+}
+
+.modal-actions{
+    display:flex;
+    gap:8px;
+    margin-top:10px;
+}
+
+.modal-actions button{
+    flex:1;
+    padding:10px;
+    border:0;
+    border-radius:9px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.cancel{
+    background:#34384d;
+    color:white;
+}
+
+.confirm{
+    background:#4bdb76;
+    color:#06120a;
+}
+
+/* ===== MOBILE ===== */
+
+@media(max-width:700px){
+
+    body{
+        overflow:auto;
+    }
+
+    .header{
+        top:8px;
+        left:8px;
+        right:8px;
+    }
+
+    .main{
+        position:relative;
+        inset:auto;
+        margin-top:78px;
+        padding:10px;
+    }
+
+    .game-card{
+        padding:15px;
+    }
+
+    .title h1{
+        font-size:26px;
+    }
+
+    .table{
+        height:490px;
+        flex-direction:column;
+        justify-content:space-between;
+        padding:15px 0;
+    }
+
+    .side{
+        width:125px;
+        height:125px;
+    }
+
+    .side-name{
+        font-size:22px;
+    }
+
+    .center{
+        transform:translate(-50%,-50%) scale(.72);
+    }
+
+    .orbit{
+        width:245px;
+        height:245px;
+    }
+
+    .history-list{
+        overflow-x:auto;
+        justify-content:flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="orb three"></div>
+</div>
+
+<!-- LOGIN -->
+
+<div class="auth" id="auth">
+
+<div class="auth-card">
+
+<div class="logo-big">🎲</div>
+
+<h1>TÀI <span>XỈU</span></h1>
+
+<div class="sub">NEON EDITION</div>
+
+<div id="loginForm">
+
+<input id="loginUser" placeholder="Tên đăng nhập">
+
+<input id="loginPass" type="password" placeholder="Mật khẩu">
+
+<div class="error" id="loginError"></div>
+
+<button class="auth-btn" id="loginBtn">
+ĐĂNG NHẬP
+</button>
+
+<div class="switch" id="goRegister">
+Chưa có tài khoản? Đăng ký
+</div>
+
+</div>
+
+<div id="registerForm" style="display:none">
+
+<input id="registerUser" placeholder="Tên đăng nhập">
+
+<input id="registerPass" type="password" placeholder="Mật khẩu">
+
+<input id="registerPass2" type="password" placeholder="Nhập lại mật khẩu">
+
+<div class="error" id="registerError"></div>
+
+<button class="auth-btn" id="registerBtn">
+TẠO TÀI KHOẢN
+</button>
+
+<div class="switch" id="goLogin">
+Đã có tài khoản? Đăng nhập
+</div>
+
+</div>
+
+</div>
+</div>
+
+
+<!-- GAME -->
+
+<div id="gameScreen" style="display:none">
+
+<div class="header">
+
+<div class="logo">
+
+<div class="logo-icon">🎲</div>
+
+<div>TÀI <span>XỈU</span></div>
+
+</div>
+
+<div class="header-right">
+
+<div class="balance">
+
+<span class="balance-small">SỐ DƯ</span>
+
+<span class="balance-value" id="money">
+1.000.000.000 VNĐ
+</span>
+
+</div>
+
+<button class="icon-btn" id="settingsBtn">
+⚙️
+</button>
+
+</div>
+
+</div>
+
+
+<div class="main">
+
+<div class="game-card">
+
+<div class="title">
+
+<small>WELCOME TO THE TABLE</small>
+
+<h1>TÀI <span>XỈU</span></h1>
+
+<div class="status">
+<i></i>
+ĐANG HOẠT ĐỘNG
+</div>
+
+</div>
+
+
+<div class="table">
+
+<!-- VÒNG XOAY -->
+<div class="orbit">
+
+<div class="orbit-item"></div>
+<div class="orbit-item"></div>
+<div class="orbit-item"></div>
+<div class="orbit-item"></div>
+<div class="orbit-item"></div>
+
+</div>
+
+
+<!-- TÀI -->
+
+<div class="side tai" id="tai">
+
+<div>
+
+<div class="side-name">TÀI</div>
+
+<div class="side-info">11 — 17</div>
+
+<div class="side-money" id="taiMoney">
+0 VNĐ
+</div>
+
+<button class="bet-btn" id="taiBet">
+ĐẶT CƯỢC
+</button>
+
+</div>
+
+</div>
+
+
+<!-- CENTER -->
+
+<div class="center">
+
+<div class="center-glow"></div>
+
+<div class="plate" id="plate">
+
+<div class="dice-area">
+
+<div class="dice"></div>
+<div class="dice"></div>
+<div class="dice"></div>
+
+</div>
+
+<div class="lid">
+
+<div class="handle"></div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- XỈU -->
+
+<div class="side xiu" id="xiu">
+
+<div>
+
+<div class="side-name">XỈU</div>
+
+<div class="side-info">4 — 10</div>
+
+<div class="side-money" id="xiuMoney">
+0 VNĐ
+</div>
+
+<button class="bet-btn" id="xiuBet">
+ĐẶT CƯỢC
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="timer" id="timer">
+⏱ ĐẶT CƯỢC: 30s
+</div>
+
+
+<div class="history">
+
+<div class="history-title">
+✦ LỊCH SỬ KẾT QUẢ ✦
+</div>
+
+<div class="history-list" id="historyList"></div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- SETTINGS -->
+
+<div class="settings" id="settingsPanel">
+
+<h3>⚙️ CÀI ĐẶT</h3>
+
+<div class="setting">
+<span>🔊 Âm thanh</span>
+<input type="checkbox" id="soundToggle" checked>
+</div>
+
+<div class="setting">
+<span>📜 Lịch sử</span>
+<input type="checkbox" id="historyToggle" checked>
+</div>
+
+<button class="deposit" id="depositBtn">
+💰 NẠP TIỀN DEMO
+</button>
+
+<button class="logout" id="logoutBtn">
+🚪 ĐĂNG XUẤT
+</button>
+
+</div>
+
+</div>
+
+
+<!-- BET MODAL -->
+
+<div class="modal" id="betModal">
+
+<div class="modal-box">
+
+<h2 id="betTitle">ĐẶT CƯỢC</h2>
+
+<input id="betInput" type="number" min="1" placeholder="Nhập số tiền">
+
+<div class="modal-error" id="betError"></div>
+
+<div class="modal-actions">
+
+<button class="cancel" id="betCancel">HỦY</button>
+
+<button class="confirm" id="betConfirm">XÁC NHẬN</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- DEPOSIT MODAL -->
+
+<div class="modal" id="depositModal">
+
+<div class="modal-box">
+
+<h2>💰 NẠP TIỀN</h2>
+
+<input id="depositInput" type="number" min="1" placeholder="Nhập số tiền">
+
+<div class="modal-error" id="depositError"></div>
+
+<div class="modal-actions">
+
+<button class="cancel" id="depositCancel">HỦY</button>
+
+<button class="confirm" id="depositConfirm">NẠP</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* ================= DATA ================= */
+
+let users =
+JSON.parse(localStorage.getItem("taiXiuUsers") || "{}");
+
+let currentUser =
+localStorage.getItem("currentUser");
+
+let balance = 0;
+let historyData = [];
+
+let currentSide = "";
+let betAmount = 0;
+
+let betting = false;
+let rolling = false;
+
+let time = 30;
+let soundOn = true;
+let spoke10 = false;
+
+let audioCtx = null;
+
+
+/* ================= AUDIO ================= */
+
+function initAudio(){
+
+    if(!soundOn) return;
+
+    if(!audioCtx){
+
+        audioCtx =
+        new(window.AudioContext ||
+        window.webkitAudioContext)();
+
+    }
+
+    if(audioCtx.state === "suspended")
+        audioCtx.resume();
+
+}
+
+function tone(freq,duration,type="sine"){
+
+    if(!soundOn)return;
+
+    initAudio();
+
+    const osc =
+    audioCtx.createOscillator();
+
+    const gain =
+    audioCtx.createGain();
+
+    osc.type = type;
+    osc.frequency.value = freq;
+
+    gain.gain.setValueAtTime(
+        .08,
+        audioCtx.currentTime
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        .001,
+        audioCtx.currentTime + duration
+    );
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    osc.start();
+
+    osc.stop(
+        audioCtx.currentTime + duration
+    );
+}
+
+function soundClick(){
+    tone(650,.08);
+}
+
+function soundShake(){
+    tone(120,.45,"triangle");
+}
+
+function soundDice(){
+    tone(230,.08,"square");
+}
+
+function soundWin(){
+
+    [660,880,1100].forEach(
+        (f,i)=>{
+            setTimeout(
+                ()=>tone(f,.22),
+                i*100
+            );
+        }
+    );
+
+}
+
+function soundLose(){
+    tone(220,.4,"sawtooth");
+}
+
+
+/* ================= SPEECH ================= */
+
+function speak10Seconds(){
+
+    if(!soundOn || spoke10)return;
+
+    spoke10 = true;
+
+    if(!("speechSynthesis" in window))
+        return;
+
+    speechSynthesis.cancel();
+
+    const s =
+    new SpeechSynthesisUtterance(
+        "Quý khách còn 10 giây để cược"
+    );
+
+    s.lang = "vi-VN";
+    s.rate = .85;
+    s.volume = 1;
+
+    speechSynthesis.speak(s);
+}
+
+
+/* ================= SAVE ================= */
+
+function saveUsers(){
+
+    localStorage.setItem(
+        "taiXiuUsers",
+        JSON.stringify(users)
+    );
+
+}
+
+function saveCurrent(){
+
+    if(!currentUser)return;
+
+    users[currentUser].balance =
+    balance;
+
+    users[currentUser].history =
+    historyData;
+
+    saveUsers();
+
+}
+
+
+/* ================= MONEY ================= */
+
+function updateMoney(){
+
+    money.textContent =
+    Math.floor(balance*1000)
+    .toLocaleString("vi-VN")
+    +" VNĐ";
+
+}
+
+function formatMoney(v){
+
+    return Math.floor(v*1000)
+    .toLocaleString("vi-VN")
+    +" VNĐ";
+
+}
+
+
+/* ================= REGISTER ================= */
+
+goRegister.onclick = ()=>{
+
+    soundClick();
+
+    loginForm.style.display="none";
+    registerForm.style.display="block";
+
+};
+
+goLogin.onclick = ()=>{
+
+    soundClick();
+
+    registerForm.style.display="none";
+    loginForm.style.display="block";
+
+};
+
+registerBtn.onclick = ()=>{
+
+    soundClick();
+
+    const u =
+    registerUser.value.trim();
+
+    const p =
+    registerPass.value;
+
+    const p2 =
+    registerPass2.value;
+
+    registerError.textContent="";
+
+    if(!u || !p){
+
+        registerError.textContent=
+        "Nhập đầy đủ thông tin.";
+
+        return;
+    }
+
+    if(p!==p2){
+
+        registerError.textContent=
+        "Mật khẩu không trùng.";
+
+        return;
+    }
+
+    if(users[u]){
+
+        registerError.textContent=
+        "Tài khoản đã tồn tại.";
+
+        return;
+    }
+
+    users[u]={
+        password:p,
+        balance:1000000,
+        history:[]
+    };
+
+    saveUsers();
+
+    registerError.style.color="#61ed97";
+    registerError.textContent=
+    "Đăng ký thành công!";
+
+    setTimeout(()=>{
+
+        goLogin.click();
+
+        loginUser.value=u;
+
+        registerError.style.color="#ff5d78";
+
+    },700);
+
+};
+
+
+/* ================= LOGIN ================= */
+
+loginBtn.onclick = ()=>{
+
+    initAudio();
+    soundClick();
+
+    const u =
+    loginUser.value.trim();
+
+    const p =
+    loginPass.value;
+
+    loginError.textContent="";
+
+    if(!users[u] ||
+       users[u].password!==p){
+
+        loginError.textContent=
+        "Sai tài khoản hoặc mật khẩu.";
+
+        return;
+    }
+
+    currentUser=u;
+
+    localStorage.setItem(
+        "currentUser",
+        u
+    );
+
+    balance=users[u].balance;
+
+    historyData=
+    users[u].history || [];
+
+    auth.style.display="none";
+    gameScreen.style.display="block";
+
+    updateMoney();
+    renderHistory();
+    startRound();
+
+};
+
+
+/* ================= AUTO LOGIN ================= */
+
+if(
+    currentUser &&
+    users[currentUser]
+){
+
+    balance=users[currentUser].balance;
+
+    historyData=
+    users[currentUser].history || [];
+
+    auth.style.display="none";
+    gameScreen.style.display="block";
+
+    updateMoney();
+    renderHistory();
+    startRound();
+
+}
+
+
+/* ================= LOGOUT ================= */
+
+logoutBtn.onclick=()=>{
+
+    soundClick();
+
+    saveCurrent();
+
+    localStorage.removeItem(
+        "currentUser"
+    );
+
+    location.reload();
+
+};
+
+
+/* ================= SETTINGS ================= */
+
+settingsBtn.onclick=()=>{
+
+    soundClick();
+
+    settingsPanel.classList.toggle(
+        "show"
+    );
+
+};
+
+soundToggle.onchange=()=>{
+
+    soundOn=soundToggle.checked;
+
+    if(soundOn){
+
+        initAudio();
+        soundClick();
+
+    }
+
+};
+
+historyToggle.onchange=()=>{
+
+    document.querySelector(".history")
+    .style.display=
+    historyToggle.checked
+    ?"block":"none";
+
+};
+
+
+/* ================= DEPOSIT ================= */
+
+depositBtn.onclick=()=>{
+
+    soundClick();
+
+    depositInput.value="";
+    depositError.textContent="";
+
+    depositModal.style.display="flex";
+
+};
+
+depositCancel.onclick=()=>{
+
+    soundClick();
+
+    depositModal.style.display="none";
+
+};
+
+depositConfirm.onclick=()=>{
+
+    soundClick();
+
+    const amount=
+    Number(depositInput.value);
+
+    if(!amount || amount<=0){
+
+        depositError.textContent=
+        "Nhập số tiền hợp lệ.";
+
+        return;
+    }
+
+    balance+=amount;
+
+    updateMoney();
+    saveCurrent();
+
+    depositModal.style.display="none";
+
+    soundWin();
+
+};
+
+
+/* ================= BET ================= */
+
+function openBet(side){
+
+    if(!betting || rolling)return;
+
+    initAudio();
+    soundClick();
+
+    currentSide=side;
+
+    betTitle.textContent=
+    side==="tai"
+    ?"🔴 ĐẶT TÀI"
+    :"🔵 ĐẶT XỈU";
+
+    betInput.value="";
+    betError.textContent="";
+
+    betModal.style.display="flex";
+
+}
+
+taiBet.onclick=()=>openBet("tai");
+xiuBet.onclick=()=>openBet("xiu");
+
+betCancel.onclick=()=>{
+
+    soundClick();
+
+    betModal.style.display="none";
+
+};
+
+betConfirm.onclick=()=>{
+
+    soundClick();
+
+    const amount=
+    Number(betInput.value);
+
+    if(!amount || amount<=0){
+
+        betError.textContent=
+        "Nhập số tiền hợp lệ.";
+
+        return;
+    }
+
+    if(amount>balance){
+
+        betError.textContent=
+        "Không đủ tiền.";
+
+        return;
+    }
+
+    balance-=amount;
+    betAmount=amount;
+
+    if(currentSide==="tai")
+        taiMoney.textContent=formatMoney(amount);
+    else
+        xiuMoney.textContent=formatMoney(amount);
+
+    taiBet.disabled=true;
+    xiuBet.disabled=true;
+
+    updateMoney();
+    saveCurrent();
+
+    betModal.style.display="none";
+
+};
+
+
+/* ================= DICE ================= */
+
+const faces={
+    1:["mc"],
+    2:["tl","br"],
+    3:["tl","mc","br"],
+    4:["tl","tr","bl","br"],
+    5:["tl","tr","mc","bl","br"],
+    6:["tl","tr","ml","mr","bl","br"]
+};
+
+function showDice(die,num){
+
+    die.innerHTML="";
+
+    faces[num].forEach(pos=>{
+
+        const dot=
+        document.createElement("span");
+
+        dot.className="dot "+pos;
+
+        die.appendChild(dot);
+
+    });
+
+}
+
+
+/* ================= HISTORY ================= */
+
+function renderHistory(){
+
+    historyList.innerHTML="";
+
+    historyData.forEach((item,index)=>{
+
+        const div=
+        document.createElement("div");
+
+        div.className="history-item";
+
+        let name=
+        item.type==="tai"
+        ?"🔴 TÀI"
+        :item.type==="xiu"
+        ?"🔵 XỈU"
+        :"🎰 HŨ";
+
+        div.innerHTML=
+        `
+        VÁN ${historyData.length-index}
+        <br>
+        ${name}
+        <br>
+        ${item.numbers.join("-")}
+        <br>
+        ${item.total}
+        `;
+
+        historyList.appendChild(div);
+
+    });
+
+}
+
+function addHistory(type,numbers,total){
+
+    historyData.unshift({
+        type,
+        numbers,
+        total
+    });
+
+    if(historyData.length>10)
+        historyData.pop();
+
+    renderHistory();
+    saveCurrent();
+
+}
+
+
+/* ================= ROUND ================= */
+
+function startRound(){
+
+    if(!currentUser)return;
+
+    betting=true;
+    rolling=false;
+
+    time=30;
+    spoke10=false;
+
+    betAmount=0;
+    currentSide="";
+
+    taiMoney.textContent="0 VNĐ";
+    xiuMoney.textContent="0 VNĐ";
+
+    taiBet.disabled=false;
+    xiuBet.disabled=false;
+
+    tai.classList.remove("active");
+    xiu.classList.remove("active");
+
+    plate.classList.remove(
+        "covered",
+        "open",
+        "shaking"
+    );
+
+    timer.classList.remove("danger");
+
+    timer.textContent=
+    "⏱ ĐẶT CƯỢC: 30s";
+
+    const interval=setInterval(()=>{
+
+        if(!currentUser){
+
+            clearInterval(interval);
+            return;
+
+        }
+
+        time--;
+
+        timer.textContent=
+        "⏱ ĐẶT CƯỢC: "+time+"s";
+
+        if(time<=10)
+            timer.classList.add("danger");
+
+        if(time===10)
+            speak10Seconds();
+
+        if(time<=0){
+
+            clearInterval(interval);
+
+            betting=false;
+
+            taiBet.disabled=true;
+            xiuBet.disabled=true;
+
+            timer.textContent="🎲 ĐANG LẮC...";
+
+            setTimeout(rollDice,400);
+
+        }
+
+    },1000);
+
+}
+
+
+/* ================= ROLL ================= */
+
+function rollDice(){
+
+    if(rolling)return;
+
+    rolling=true;
+
+    /*
+       NẮP XUẤT HIỆN
+    */
+
+    plate.classList.remove("open");
+
+    plate.classList.add("covered");
+
+    /*
+       BẮT ĐẦU LẮC
+    */
+
+    setTimeout(()=>{
+
+        plate.classList.add("shaking");
+
+        soundShake();
+
+    },250);
+
+
+    const numbers=[
+        Math.floor(Math.random()*6)+1,
+        Math.floor(Math.random()*6)+1,
+        Math.floor(Math.random()*6)+1
+    ];
+
+
+    const diceSound=
+    setInterval(soundDice,180);
+
+
+    setTimeout(()=>{
+
+        clearInterval(diceSound);
+
+        const dice=
+        document.querySelectorAll(".dice");
+
+        numbers.forEach((num,i)=>{
+
+            setTimeout(()=>{
+
+                showDice(dice[i],num);
+                soundDice();
+
+            },i*120);
+
+        });
+
+
+        setTimeout(()=>{
+
+            plate.classList.remove("shaking");
+
+            /*
+               MỞ NẮP
+            */
+
+            plate.classList.remove("covered");
+            plate.classList.add("open");
+
+
+            const total=
+            numbers[0]+
+            numbers[1]+
+            numbers[2];
+
+            const nohu=
+            numbers[0]===numbers[1] &&
+            numbers[1]===numbers[2];
+
+            let result;
+
+            if(nohu)
+                result="nohu";
+            else if(total>=11)
+                result="tai";
+            else
+                result="xiu";
+
+
+            /*
+               SÁNG BÊN THẮNG
+            */
+
+            tai.classList.remove("active");
+            xiu.classList.remove("active");
+
+            if(result==="tai")
+                tai.classList.add("active");
+
+            if(result==="xiu")
+                xiu.classList.add("active");
+
+
+            /*
+               TÍNH TIỀN
+            */
+
+            if(nohu){
+
+                balance+=betAmount;
+
+                if(betAmount>0)
+                    soundWin();
+
+            }
+            else if(
+                betAmount>0 &&
+                currentSide===result
+            ){
+
+                balance+=betAmount*1.7;
+
+                soundWin();
+
+            }
+            else if(betAmount>0){
+
+                soundLose();
+
+            }
+
+
+            addHistory(
+                result,
+                numbers,
+                total
+            );
+
+            betAmount=0;
+            currentSide="";
+
+            taiMoney.textContent="0 VNĐ";
+            xiuMoney.textContent="0 VNĐ";
+
+            updateMoney();
+            saveCurrent();
+
+
+            /*
+               VÁN MỚI
+            */
+
+            setTimeout(()=>{
+
+                tai.classList.remove("active");
+                xiu.classList.remove("active");
+
+                plate.classList.remove("open");
+                plate.classList.remove("covered");
+
+                rolling=false;
+
+                startRound();
+
+            },2500);
+
+
+        },900);
+
+    },800);
+
+}
+
+
+/* ================= INITIAL DICE ================= */
+
+const dice=
+document.querySelectorAll(".dice");
+
+showDice(dice[0],1);
+showDice(dice[1],2);
+showDice(dice[2],3);
+
+
+/* ================= BUTTON CLICK ================= */
+
+document.addEventListener("click",e=>{
+
+    if(
+        e.target.tagName==="BUTTON" ||
+        e.target.classList.contains("switch")
+    ){
+
+        soundClick();
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
